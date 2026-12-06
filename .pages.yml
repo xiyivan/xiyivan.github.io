@@ -1,0 +1,92 @@
+settings:
+  content:
+    merge: true
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: tweets
+    label: Tweets
+    type: collection
+    path: _tweets
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    subfolders: false
+    create:
+      label: New tweet
+    view:
+      primary: body
+      fields: [body, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: body
+        label: Text
+        type: text
+        required: true
+      - name: date
+        type: date
+        hidden: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{title}.md'
+    subfolders: false
+    create:
+      label: New blog post
+    view: &post_view
+      fields: [title, date, categories]
+      default:
+        sort: date
+        order: desc
+    fields: &post_fields
+      - name: layout
+        type: string
+        hidden: true
+        default: post
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: categories
+        label: Categories
+        type: select
+        options:
+          multiple: true
+          values: [personal, tech, transport, game]
+      - name: date
+        label: Date
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          preserve:
+            - start: '{{'
+              end: '}}'
+            - start: '{%'
+              end: '%}'
+      - name: image
+        label: Social preview image
+        type: image
+
+  - name: legacy_posts
+    label: Blog posts (.markdown)
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{title}.markdown'
+    subfolders: false
+    operations:
+      create: false
+    view: *post_view
+    fields: *post_fields
