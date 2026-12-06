@@ -1,0 +1,20 @@
+---
+layout: page
+title: Tweets
+permalink: /tweets/
+---
+
+{% if site.tweets.size > 0 %}
+  {% assign tweets = site.tweets | sort: 'date' | reverse %}
+  {% assign date_format = site.minima.date_format | default: '%b %-d, %Y' %}
+  <ul class="post-list">
+    {% for tweet in tweets %}
+      <li>
+        <time class="post-meta" datetime="{{ tweet.date | date_to_xmlschema }}">{{ tweet.date | date: date_format }}</time>
+        {{ tweet.content }}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No tweets yet.</p>
+{% endif %}

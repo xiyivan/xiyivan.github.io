@@ -37,6 +37,10 @@ future: true
 plugins:
   - jekyll-feed
 
+collections:
+  tweets:
+    output: false
+
 # Utility source files live beside the transport posts but are not site content.
 exclude:
   - _posts/util
